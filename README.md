@@ -1,2 +1,2 @@
-# NGG2
+# NGGames
 Learning website
