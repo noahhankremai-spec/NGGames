@@ -7,283 +7,172 @@
 <title>NGGames | Play. Compete. Win.</title>
 <style>
 :root {
-  --black:#080808;
-  --panel:#141414;
+  --bg:#080808;
+  --panel:#151515;
   --gold:#d4af37;
-  --bright:#f4d675;
-  --white:#f5f5f5;
+  --lightgold:#f5d778;
+  --white:#f7f7f7;
   --muted:#aaa;
 }
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--black);
-  color:var(--white);
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--white);
   font-family:Arial,Helvetica,sans-serif;
 }
-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:20px 7%;
-  border-bottom:1px solid #493b16;
-  background:#050505;
-  position:sticky;
-  top:0;
-  z-index:5;
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 7%;background:#050505;
+  border-bottom:1px solid #55451c;
+  position:sticky;top:0;z-index:5;
 }
-.logo {
-  font-size:27px;
-  font-weight:900;
-  color:var(--gold);
-  letter-spacing:1px;
+.logo{font-size:27px;font-weight:900;color:var(--gold);letter-spacing:1px}
+.logo span{color:white}
+nav{display:flex;gap:22px}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{
+  text-align:center;padding:85px 20px 75px;
+  background:radial-gradient(ellipse at top,#392c0c,#111 48%,#080808 78%);
 }
-.logo span { color:white; }
-nav a {
-  color:#ddd;
-  text-decoration:none;
-  margin-left:22px;
-  font-size:14px;
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(42px,8vw,78px);margin:18px 0;font-weight:900}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#bbb;max-width:570px;margin:0 auto 28px;line-height:1.7}
+.btn{
+  display:inline-block;background:var(--gold);color:#080808;
+  padding:13px 25px;border:0;border-radius:7px;
+  font-weight:bold;text-decoration:none;cursor:pointer;
 }
-nav a:hover { color:var(--gold); }
-.hero {
-  text-align:center;
-  padding:85px 20px 65px;
-  background:radial-gradient(ellipse at top,#33280c 0%,#111 42%,#080808 75%);
+.btn:hover{background:var(--lightgold)}
+main{max-width:1150px;margin:auto;padding:42px 22px}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;margin:0 0 45px;
 }
-.hero .tag {
-  color:var(--gold);
-  text-transform:uppercase;
-  letter-spacing:4px;
-  font-size:12px;
-  font-weight:bold;
+.stat{
+  background:var(--panel);border:1px solid #4b3c18;
+  border-radius:10px;padding:18px;text-align:center;
 }
-.hero h1 {
-  font-size:clamp(42px,8vw,78px);
-  margin:18px 0 12px;
-  font-weight:900;
+.stat strong{display:block;color:var(--gold);font-size:27px}
+.stat small{color:var(--muted)}
+.section-head{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:14px;margin-bottom:20px;
 }
-.hero h1 span { color:var(--gold); }
-.hero p {
-  color:#bbb;
-  font-size:17px;
-  max-width:540px;
-  margin:0 auto 28px;
-  line-height:1.6;
+h2{margin:0}
+.section-head h2 span{color:var(--gold)}
+#search{
+  background:#171717;color:white;border:1px solid #67521e;
+  border-radius:7px;padding:12px 14px;width:230px;
 }
-.btn {
-  display:inline-block;
-  background:var(--gold);
-  color:#090909;
-  border:0;
-  border-radius:7px;
-  padding:13px 24px;
-  font-weight:bold;
-  cursor:pointer;
-  text-decoration:none;
-  transition:.2s;
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.filter{
+  background:#191919;color:#ddd;border:1px solid #51421c;
+  border-radius:20px;padding:9px 16px;cursor:pointer;
 }
-.btn:hover { background:var(--bright); transform:translateY(-2px); }
-main { max-width:1150px; margin:auto; padding:45px 22px; }
-.section-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:24px;
-}
-.section-head h2 { margin:0; font-size:27px; }
-.section-head h2 span { color:var(--gold); }
-#search {
-  background:#171717;
-  border:1px solid #51421a;
-  color:white;
-  padding:12px 15px;
-  border-radius:7px;
-  width:min(100%,240px);
-}
-.filters {
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-bottom:24px;
-}
-.filter {
-  background:#191919;
-  color:#ddd;
-  border:1px solid #3d3217;
-  padding:9px 15px;
-  border-radius:20px;
-  cursor:pointer;
-}
-.filter.active,.filter:hover {
-  background:var(--gold);
-  color:#080808;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+.filter.active,.filter:hover{background:var(--gold);color:#080808}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:18px;
 }
-.game-card {
-  background:linear-gradient(145deg,#1b1b1b,#101010);
-  border:1px solid #423719;
-  border-radius:13px;
-  overflow:hidden;
+.game-card{
+  background:linear-gradient(145deg,#1c1c1c,#101010);
+  border:1px solid #493b19;border-radius:13px;overflow:hidden;
   transition:.2s;
 }
-.game-card:hover {
-  transform:translateY(-5px);
-  border-color:var(--gold);
-  box-shadow:0 8px 30px #d4af371a;
+.game-card:hover{
+  transform:translateY(-4px);border-color:var(--gold);
+  box-shadow:0 8px 25px #d4af3720;
 }
-.game-art {
-  height:125px;
-  display:grid;
-  place-items:center;
-  background:radial-gradient(circle,#30250b,#171717 70%);
-  font-size:55px;
+.game-art{
+  height:130px;display:grid;place-items:center;font-size:57px;
+  background:radial-gradient(circle,#382c0e,#171717 72%);
 }
-.game-info { padding:17px; }
-.game-info h3 { margin:0 0 8px; color:var(--gold); }
-.game-info p { color:var(--muted); font-size:13px; min-height:32px; line-height:1.4; }
-.play-btn {
-  width:100%;
-  background:var(--gold);
-  border:0;
-  border-radius:6px;
-  padding:11px;
-  font-weight:bold;
-  cursor:pointer;
+.game-info{padding:17px}
+.game-info h3{color:var(--gold);margin:0 0 8px}
+.game-info p{font-size:13px;color:#aaa;min-height:34px;line-height:1.5}
+.play-btn{
+  width:100%;padding:11px;border:0;border-radius:6px;
+  background:var(--gold);font-weight:bold;cursor:pointer;
 }
-.play-btn:hover { background:var(--bright); }
-.stats {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-  gap:13px;
-  margin:35px 0;
+.play-btn:hover{background:var(--lightgold)}
+#about{text-align:center;margin:65px auto 15px;max-width:680px}
+#about h2{color:var(--gold);margin-bottom:15px}
+#about p{color:#aaa;line-height:1.8}
+footer{
+  border-top:1px solid #493b19;text-align:center;
+  padding:30px 15px;color:#888;font-size:13px;
 }
-.stat {
-  text-align:center;
-  padding:20px;
-  background:#141414;
-  border:1px solid #3c3219;
-  border-radius:10px;
+footer b{color:var(--gold)}
+.modal{
+  display:none;position:fixed;inset:0;z-index:10;
+  background:#000e;padding:15px;
+  align-items:center;justify-content:center;
 }
-.stat strong { display:block; color:var(--gold); font-size:27px; }
-.stat small { color:#aaa; }
-footer {
-  text-align:center;
-  padding:30px 15px;
-  border-top:1px solid #403416;
-  color:#888;
-  font-size:13px;
+.modal.show{display:flex}
+.dialog{
+  width:min(650px,100%);max-height:94vh;overflow:auto;
+  background:#151515;border:1px solid var(--gold);
+  border-radius:14px;padding:22px;position:relative;
 }
-footer b { color:var(--gold); }
-.modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:10;
-  background:#000e;
-  padding:18px;
-  align-items:center;
-  justify-content:center;
+.dialog h2{color:var(--gold);margin:0 90px 17px 0}
+.close{
+  position:absolute;right:14px;top:12px;
+  background:#292929;color:white;border:1px solid #555;
+  border-radius:6px;padding:8px 12px;cursor:pointer;
 }
-.modal.show { display:flex; }
-.dialog {
-  width:min(560px,100%);
-  max-height:90vh;
-  overflow:auto;
-  background:#151515;
-  border:1px solid var(--gold);
-  border-radius:14px;
-  padding:23px;
-  position:relative;
+.game-area{text-align:center}
+.game-area p{color:#ccc;line-height:1.5}
+.game-area button{
+  background:var(--gold);color:#080808;border:0;
+  border-radius:6px;padding:10px 15px;font-weight:bold;
+  cursor:pointer;margin:5px;
 }
-.dialog h2 { color:var(--gold); margin:0 40px 18px 0; }
-.close {
-  position:absolute;
-  right:16px;
-  top:13px;
-  background:#292929;
-  color:white;
-  border:1px solid #555;
-  border-radius:6px;
-  padding:7px 11px;
-  cursor:pointer;
+.game-area button:hover{background:var(--lightgold)}
+.game-area input{
+  background:#080808;color:white;border:1px solid var(--gold);
+  padding:11px;border-radius:6px;width:130px;text-align:center;
 }
-.game-area { text-align:center; }
-.game-area button {
-  background:var(--gold);
-  color:#080808;
-  border:0;
-  padding:10px 15px;
-  border-radius:6px;
-  font-weight:bold;
-  cursor:pointer;
-  margin:5px;
+.big-number{font-size:42px;color:var(--gold);font-weight:bold;margin:15px}
+.board{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:7px;max-width:300px;margin:18px auto;
 }
-.game-area button:hover { background:var(--bright); }
-.game-area input {
-  background:#080808;
-  border:1px solid var(--gold);
-  color:white;
-  padding:11px;
-  border-radius:6px;
-  width:130px;
-  font-size:17px;
-  text-align:center;
+.cell{
+  aspect-ratio:1;background:#292929;color:var(--gold);
+  border:1px solid #80651e;border-radius:8px;font-size:34px;
 }
-.game-area p { color:#ccc; line-height:1.5; }
-.big-number { font-size:42px; color:var(--gold); font-weight:bold; margin:15px; }
-.board {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:7px;
-  max-width:300px;
-  margin:18px auto;
+.memory-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:8px;max-width:340px;margin:18px auto;
 }
-.cell {
-  aspect-ratio:1;
-  background:#262626;
-  border:1px solid #66521d;
-  border-radius:8px;
-  color:var(--gold);
-  font-size:34px;
-  cursor:pointer;
+.memory-card{
+  aspect-ratio:1;font-size:25px!important;margin:0!important;
+  padding:0!important;background:#292929!important;
+  color:var(--gold)!important;border:1px solid #80651e!important;
 }
-.memory-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  max-width:340px;
-  margin:18px auto;
-}
-.memory-card {
-  aspect-ratio:1;
-  font-size:26px !important;
-  margin:0 !important;
-  padding:0 !important;
-  background:#292929 !important;
-  color:var(--gold) !important;
-  border:1px solid #80651e !important;
-}
-.memory-card.revealed { background:#d4af37 !important; color:#080808 !important; }
-#snakeCanvas {
-  background:#050505;
-  border:2px solid var(--gold);
-  max-width:100%;
+.memory-card.revealed{background:var(--gold)!important;color:#080808!important}
+#snakeCanvas{
+  width:min(320px,100%);height:auto;
+  background:#050505;border:2px solid var(--gold);
   touch-action:none;
 }
-.controls { margin-top:12px; }
-.controls button { min-width:48px; }
-@media(max-width:600px) {
-  header { padding:16px 5%; }
-  nav a { margin-left:10px; font-size:12px; }
-  .hero { padding:65px 18px; }
-  main { padding:32px 15px; }
+.controls button{min-width:48px}
+.drift-frame{
+  width:100%;height:min(68vh,600px);min-height:380px;
+  border:2px solid var(--gold);border-radius:9px;background:#050505;
+}
+.drift-frame iframe{width:100%;height:100%;border:0}
+@media(max-width:600px){
+  header{padding:15px 5%}
+  nav{gap:11px}
+  nav a{font-size:12px}
+  .hero{padding:65px 17px}
+  main{padding:30px 15px}
+  .stats{gap:8px}
+  .stat{padding:13px 5px}
+  .stat strong{font-size:22px}
 }
 </style>
 </head>
@@ -299,23 +188,24 @@ footer b { color:var(--gold); }
 </header>
 
 <section class="hero" id="home">
-  <div class="tag">The ultimate browser arcade</div>
+  <div class="eyebrow">THE ULTIMATE BROWSER ARCADE</div>
   <h1>WELCOME TO <span>NGGAMES</span></h1>
-  <p>Play awesome games, beat your best scores, and challenge yourself. No downloads. Just fun.</p>
+  <p>Play awesome games, beat your high scores, and challenge yourself.
+     No downloads. Just fun.</p>
   <a class="btn" href="#games">PLAY NOW</a>
 </section>
 
 <main>
   <section class="stats">
-    <div class="stat"><strong>8</strong><small>Arcade Games</small></div>
-    <div class="stat"><strong>100%</strong><small>Free to Play</small></div>
-    <div class="stat"><strong>∞</strong><small>Fun to Have</small></div>
+    <div class="stat"><strong>8</strong><small>Games to Play</small></div>
+    <div class="stat"><strong>FREE</strong><small>Always Fun</small></div>
+    <div class="stat"><strong>∞</strong><small>Play Again</small></div>
   </section>
 
   <section id="games">
     <div class="section-head">
-      <h2>CHOOSE YOUR <span>GAME</span></h2>
-      <input id="search" type="search" placeholder="Search games..." oninput="filterGames()">
+      <h2>CHOOSE YOUR <span style="color:#d4af37">GAME</span></h2>
+      <input id="search" type="search" placeholder="Search games..." oninput="renderGames()">
     </div>
     <div class="filters">
       <button class="filter active" onclick="setFilter('all',this)">All Games</button>
@@ -326,17 +216,16 @@ footer b { color:var(--gold); }
     <div class="grid" id="gameGrid"></div>
   </section>
 
-  <section id="about" style="margin-top:65px;text-align:center">
-    <h2 style="color:var(--gold)">ABOUT NGGAMES</h2>
-    <p style="color:#aaa;line-height:1.7;max-width:650px;margin:auto">
-      NGGames is your place to play quick, fun browser games. Pick a game,
-      test your skills, and see how far you can go. Built for fun and made to play!
-    </p>
+  <section id="about">
+    <h2>ABOUT NGGAMES</h2>
+    <p>Welcome to NGGames! This is your place to play fun browser games.
+       Pick a game, test your skills, and see how far you can go.
+       Built for gamers. Made for fun.</p>
   </section>
 </main>
 
 <footer>
-  <b>NGGames</b> — Play. Compete. Win.<br><br>
+  <b>NGGames</b> — PLAY. COMPETE. WIN.<br><br>
   Made for gamers. © 2026 NGGames
 </footer>
 
@@ -349,15 +238,15 @@ footer b { color:var(--gold); }
 </div>
 
 <script>
-const games = [
-  {id:"tap",name:"Tap Rush",emoji:"⚡",desc:"Tap as fast as you can in 10 seconds.",category:"quick"},
-  {id:"reaction",name:"Reaction Test",emoji:"🎯",desc:"Test how fast your reactions are.",category:"quick"},
-  {id:"tic",name:"Tic-Tac-Toe",emoji:"❌",desc:"Can you beat the computer?",category:"puzzle"},
-  {id:"memory",name:"Memory Match",emoji:"🧠",desc:"Find all matching pairs.",category:"puzzle"},
-  {id:"rps",name:"Rock Paper Scissors",emoji:"✊",desc:"Challenge the computer.",category:"quick"},
-  {id:"guess",name:"Number Guess",emoji:"🔢",desc:"Guess the secret number.",category:"puzzle"},
-  {id:"snake",name:"Snake",emoji:"🐍",desc:"Eat the dots and grow longer.",category:"arcade"},
-  {id:"math",name:"Quick Math",emoji:"➗",desc:"Solve as many math problems as you can.",category:"quick"}
+const games=[
+ {id:"driftboss",name:"Drift Boss",emoji:"🏎️",desc:"Drift around tricky corners and avoid falling!",category:"arcade"},
+ {id:"reaction",name:"Reaction Test",emoji:"🎯",desc:"Test how fast your reactions are.",category:"quick"},
+ {id:"tic",name:"Tic-Tac-Toe",emoji:"❌",desc:"Can you beat the computer?",category:"puzzle"},
+ {id:"memory",name:"Memory Match",emoji:"🧠",desc:"Find all matching pairs.",category:"puzzle"},
+ {id:"rps",name:"Rock Paper Scissors",emoji:"✊",desc:"Challenge the computer.",category:"quick"},
+ {id:"guess",name:"Number Guess",emoji:"🔢",desc:"Guess the secret number.",category:"puzzle"},
+ {id:"snake",name:"Snake",emoji:"🐍",desc:"Eat the dots and grow longer.",category:"arcade"},
+ {id:"math",name:"Quick Math",emoji:"➗",desc:"Solve as many math problems as you can.",category:"quick"}
 ];
 
 const grid=document.getElementById("gameGrid");
@@ -368,12 +257,12 @@ let activeFilter="all";
 let cleanup=()=>{};
 
 function renderGames(){
-  grid.innerHTML="";
   const search=document.getElementById("search").value.toLowerCase();
   const shown=games.filter(g=>
     (activeFilter==="all"||g.category===activeFilter)&&
     (g.name.toLowerCase().includes(search)||g.desc.toLowerCase().includes(search))
   );
+  grid.innerHTML="";
   shown.forEach(g=>{
     const card=document.createElement("article");
     card.className="game-card";
@@ -387,72 +276,64 @@ function renderGames(){
     card.querySelector("button").onclick=()=>openGame(g.id);
     grid.appendChild(card);
   });
-  if(!shown.length)grid.innerHTML='<p style="color:#aaa">No games found. Try another search.</p>';
+  if(!shown.length)grid.innerHTML='<p style="color:#aaa">No games found.</p>';
 }
-function filterGames(){renderGames();}
 function setFilter(filter,button){
   activeFilter=filter;
   document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
   button.classList.add("active");
   renderGames();
 }
+function setGame(html){area.innerHTML=html;}
+function closeGame(){
+  cleanup();cleanup=()=>{};
+  modal.classList.remove("show");
+  area.innerHTML="";
+}
 function openGame(id){
   closeGame();
   modal.classList.add("show");
   const game=games.find(g=>g.id===id);
   title.textContent=game.name;
-  if(id==="tap")tapGame();
-  if(id==="reaction")reactionGame();
-  if(id==="tic")ticGame();
-  if(id==="memory")memoryGame();
-  if(id==="rps")rpsGame();
-  if(id==="guess")guessGame();
-  if(id==="snake")snakeGame();
-  if(id==="math")mathGame();
-}
-function closeGame(){
-  cleanup();
-  cleanup=()=>{};
-  modal.classList.remove("show");
-  area.innerHTML="";
-}
-function setGame(html){area.innerHTML=html;}
-
-// TAP RUSH
-function tapGame(){
-  let score=0,time=10,started=false,interval;
-  setGame(`<p>Click the button as many times as possible in 10 seconds!</p>
-    <div class="big-number" id="tapScore">0</div>
-    <p id="tapTime">Time: 10</p>
-    <button id="tapButton" style="font-size:23px;padding:20px 35px">TAP ME!</button>
-    <p id="tapResult">Ready? Go!</p>`);
-  const btn=document.getElementById("tapButton");
-  btn.onclick=()=>{
-    if(!started){
-      started=true;
-      interval=setInterval(()=>{
-        time--;
-        document.getElementById("tapTime").textContent="Time: "+time;
-        if(time<=0){
-          clearInterval(interval);
-          btn.disabled=true;
-          document.getElementById("tapResult").textContent="Time's up! Final score: "+score;
-        }
-      },1000);
-    }
-    if(time>0){
-      score++;
-      document.getElementById("tapScore").textContent=score;
-    }
+  const launch={
+    driftboss:driftBossGame,
+    reaction:reactionGame,
+    tic:ticGame,
+    memory:memoryGame,
+    rps:rpsGame,
+    guess:guessGame,
+    snake:snakeGame,
+    math:mathGame
   };
-  cleanup=()=>clearInterval(interval);
+  launch[id]();
+}
+
+// DRIFT BOSS
+function driftBossGame(){
+  setGame(`
+    <p>Drift around corners, collect coins, and try not to fall!</p>
+    <div class="drift-frame">
+      <iframe
+        src="https://driftboss.io/drift-boss.embed"
+        title="Drift Boss"
+        allow="fullscreen; autoplay"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p style="color:#d4af37">PC: Hold the mouse button or Space to drift right.
+    Release to drift left. Mobile: Touch and release.</p>
+    <p>If the game cannot load here, open
+      <a href="https://driftboss.io/" target="_blank" rel="noopener"
+      style="color:#d4af37">Drift Boss directly</a>.
+    </p>
+  `);
 }
 
 // REACTION TEST
 function reactionGame(){
   let state="ready",start=0,timeout;
-  setGame(`<p>Wait for the screen to turn gold, then click as quickly as possible.</p>
-    <button id="reactionBtn" style="width:100%;height:150px;font-size:22px">START</button>
+  setGame(`<p>Wait until the button turns gold, then click as fast as possible.</p>
+    <button id="reactionBtn" style="width:100%;height:145px;font-size:22px">START</button>
     <p id="reactionResult">Your reaction time will appear here.</p>`);
   const btn=document.getElementById("reactionBtn");
   const result=document.getElementById("reactionResult");
@@ -462,14 +343,13 @@ function reactionGame(){
       btn.style.background="#a33";
       timeout=setTimeout(()=>{
         state="go";start=performance.now();
-        btn.textContent="CLICK NOW!";
-        btn.style.background="#d4af37";
+        btn.textContent="CLICK NOW!";btn.style.background="#d4af37";
       },1000+Math.random()*3000);
     }else if(state==="waiting"){
       clearTimeout(timeout);state="ready";
       btn.textContent="Too soon! Try again";btn.style.background="#d4af37";
       result.textContent="Jumped the gun! Click to restart.";
-    }else if(state==="go"){
+    }else{
       const ms=Math.round(performance.now()-start);
       state="ready";btn.textContent="PLAY AGAIN";btn.style.background="#d4af37";
       result.textContent="Your reaction time: "+ms+" ms!";
@@ -480,71 +360,77 @@ function reactionGame(){
 
 // TIC TAC TOE
 function ticGame(){
-  let board=Array(9).fill("");
-  let over=false;
-  setGame(`<p>You are X. The computer is O.</p><div class="board" id="ticBoard"></div><p id="ticResult">Your turn!</p><button id="ticReset">New Game</button>`);
+  let board=Array(9).fill(""),over=false;
+  setGame(`<p>You are X. The computer is O.</p>
+    <div class="board" id="ticBoard"></div>
+    <p id="ticResult">Your turn!</p>
+    <button id="ticReset">New Game</button>`);
   const boardEl=document.getElementById("ticBoard");
   const result=document.getElementById("ticResult");
-  function winner(b){
+  function winner(){
     const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    for(const line of lines){
-      const [a,b1,c]=line;
-      if(b[a]&&b[a]===b[b1]&&b[a]===b[c])return b[a];
-    }
-    return b.every(Boolean)?"draw":null;
+    for(const [a,b,c] of lines)if(board[a]&&board[a]===board[b]&&board[a]===board[c])return board[a];
+    return board.every(Boolean)?"draw":null;
   }
   function draw(){
     boardEl.innerHTML="";
     board.forEach((v,i)=>{
       const cell=document.createElement("button");
       cell.className="cell";cell.textContent=v;
-      cell.onclick=()=>play(i);
-      boardEl.appendChild(cell);
+      cell.onclick=()=>play(i);boardEl.appendChild(cell);
     });
   }
   function finish(){
-    const w=winner(board);
+    const w=winner();
     if(w){over=true;result.textContent=w==="draw"?"It's a draw!":w==="X"?"You win!":"Computer wins!";}
     return !!w;
   }
   function play(i){
     if(over||board[i])return;
-    board[i]="X";draw();
-    if(finish())return;
+    board[i]="X";draw();if(finish())return;
     const empty=board.map((v,i)=>v?null:i).filter(v=>v!==null);
-    const move=empty[Math.floor(Math.random()*empty.length)];
-    board[move]="O";draw();finish();
+    board[empty[Math.floor(Math.random()*empty.length)]]="O";
+    draw();finish();
   }
-  document.getElementById("ticReset").onclick=()=>{board=Array(9).fill("");over=false;result.textContent="Your turn!";draw();};
+  document.getElementById("ticReset").onclick=()=>{
+    board=Array(9).fill("");over=false;result.textContent="Your turn!";draw();
+  };
   draw();
 }
 
 // MEMORY MATCH
 function memoryGame(){
   const symbols=["🍒","🍋","🍇","🍉","⭐","🎁","💎","🔥"];
-  let cards=[...symbols,...symbols].sort(()=>Math.random()-.5);
-  let first=null,locked=false,matches=0,timer;
-  setGame(`<p>Find all 8 matching pairs.</p><p id="memoryScore">Matches: 0 / 8</p><div class="memory-grid" id="memoryGrid"></div><button id="memoryReset">Restart</button>`);
+  let cards,first=null,locked=false,matches=0,timer;
+  setGame(`<p>Find all 8 matching pairs.</p>
+    <p id="memoryScore">Matches: 0 / 8</p>
+    <div class="memory-grid" id="memoryGrid"></div>
+    <button id="memoryReset">Restart</button>`);
   const box=document.getElementById("memoryGrid");
+  function reset(){
+    clearTimeout(timer);
+    cards=[...symbols,...symbols].sort(()=>Math.random()-.5);
+    first=null;locked=false;matches=0;
+    document.getElementById("memoryScore").textContent="Matches: 0 / 8";
+    draw();
+  }
   function draw(){
     box.innerHTML="";
     cards.forEach((symbol,i)=>{
       const b=document.createElement("button");
-      b.className="memory-card";
-      b.textContent="?";
+      b.className="memory-card";b.textContent="?";
       b.onclick=()=>{
         if(locked||b.classList.contains("revealed"))return;
         b.textContent=symbol;b.classList.add("revealed");
         if(first===null){first={i,b};return;}
-        const second={i,b};
-        locked=true;
+        const second={i,b};locked=true;
         if(cards[first.i]===cards[second.i]){
-          matches++;
+          matches++;first=null;locked=false;
           document.getElementById("memoryScore").textContent="Matches: "+matches+" / 8";
-          first=null;locked=false;
           if(matches===8)document.getElementById("memoryScore").textContent="You found them all! 🎉";
         }else{
-          const old=first;timer=setTimeout(()=>{
+          const old=first;
+          timer=setTimeout(()=>{
             old.b.textContent="?";old.b.classList.remove("revealed");
             second.b.textContent="?";second.b.classList.remove("revealed");
             first=null;locked=false;
@@ -554,20 +440,15 @@ function memoryGame(){
       box.appendChild(b);
     });
   }
-  function reset(){
-    clearTimeout(timer);cards=[...symbols,...symbols].sort(()=>Math.random()-.5);
-    first=null;locked=false;matches=0;
-    document.getElementById("memoryScore").textContent="Matches: 0 / 8";draw();
-  }
   document.getElementById("memoryReset").onclick=reset;
-  draw();cleanup=()=>clearTimeout(timer);
+  reset();cleanup=()=>clearTimeout(timer);
 }
 
 // ROCK PAPER SCISSORS
 function rpsGame(){
-  let score=0,computerScore=0;
+  let score=0,cpuScore=0;
   setGame(`<p>Choose your move!</p>
-    <div style="font-size:45px">
+    <div style="font-size:40px">
       <button data-move="rock">✊</button>
       <button data-move="paper">✋</button>
       <button data-move="scissors">✌️</button>
@@ -581,11 +462,13 @@ function rpsGame(){
       const cpu=moves[Math.floor(Math.random()*3)];
       let message;
       if(you===cpu)message="It's a tie!";
-      else if((you==="rock"&&cpu==="scissors")||(you==="paper"&&cpu==="rock")||(you==="scissors"&&cpu==="paper")){
+      else if((you==="rock"&&cpu==="scissors")||
+              (you==="paper"&&cpu==="rock")||
+              (you==="scissors"&&cpu==="paper")){
         message="You win this round!";score++;
-      }else{message="Computer wins this round!";computerScore++;}
+      }else{message="Computer wins this round!";cpuScore++;}
       document.getElementById("rpsResult").textContent=you+" vs "+cpu+" — "+message;
-      document.getElementById("rpsScore").textContent=`You ${score} - ${computerScore} Computer`;
+      document.getElementById("rpsScore").textContent=`You ${score} - ${cpuScore} Computer`;
     };
   });
 }
@@ -602,7 +485,8 @@ function guessGame(){
   const input=document.getElementById("guessInput");
   function guess(){
     const n=Number(input.value);
-    if(over||!Number.isInteger(n)||n<1||n>100){
+    if(over)return;
+    if(!Number.isInteger(n)||n<1||n>100){
       document.getElementById("guessResult").textContent="Enter a whole number from 1 to 100.";
       return;
     }
@@ -625,7 +509,7 @@ function guessGame(){
 
 // SNAKE
 function snakeGame(){
-  setGame(`<p>Use the arrow keys to move. Eat the gold dots!</p>
+  setGame(`<p>Use arrow keys or the buttons to move. Eat the gold dots!</p>
     <canvas id="snakeCanvas" width="320" height="320"></canvas>
     <p id="snakeScore">Score: 0</p>
     <div class="controls">
@@ -638,8 +522,7 @@ function snakeGame(){
   const canvas=document.getElementById("snakeCanvas");
   const ctx=canvas.getContext("2d");
   const size=16,cells=20;
-  let snake=[{x:10,y:10}],dir={x:1,y:0},next={x:1,y:0};
-  let food={x:5,y:5},score=0,over=false,interval;
+  let snake,dir,next,food,score,over,interval;
   function placeFood(){
     do{food={x:Math.floor(Math.random()*cells),y:Math.floor(Math.random()*cells)};}
     while(snake.some(p=>p.x===food.x&&p.y===food.y));
@@ -648,7 +531,7 @@ function snakeGame(){
     ctx.fillStyle="#050505";ctx.fillRect(0,0,320,320);
     ctx.fillStyle="#d4af37";ctx.fillRect(food.x*size,food.y*size,size-2,size-2);
     snake.forEach((p,i)=>{
-      ctx.fillStyle=i===0?"#f4d675":"#b18b24";
+      ctx.fillStyle=i===0?"#f5d778":"#b18b24";
       ctx.fillRect(p.x*size,p.y*size,size-2,size-2);
     });
   }
@@ -664,8 +547,10 @@ function snakeGame(){
       return;
     }
     snake.unshift(head);
-    if(eating){score++;placeFood();document.getElementById("snakeScore").textContent="Score: "+score;}
-    else snake.pop();
+    if(eating){
+      score++;placeFood();
+      document.getElementById("snakeScore").textContent="Score: "+score;
+    }else snake.pop();
     draw();
   }
   function change(d){
@@ -678,14 +563,15 @@ function snakeGame(){
     const map={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};
     if(map[e.key]){e.preventDefault();change(map[e.key]);}
   }
-  window.addEventListener("keydown",key);
-  area.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>change(b.dataset.dir));
   function start(){
-    clearInterval(interval);snake=[{x:10,y:10}];dir={x:1,y:0};next={x:1,y:0};
+    clearInterval(interval);
+    snake=[{x:10,y:10}];dir={x:1,y:0};next={x:1,y:0};
     score=0;over=false;placeFood();draw();
     document.getElementById("snakeScore").textContent="Score: 0";
     interval=setInterval(step,130);
   }
+  window.addEventListener("keydown",key);
+  area.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>change(b.dataset.dir));
   document.getElementById("snakeRestart").onclick=start;
   start();
   cleanup=()=>{clearInterval(interval);window.removeEventListener("keydown",key);};
@@ -714,9 +600,7 @@ function mathGame(){
     if(Number(input.value)===answer){
       score++;
       document.getElementById("mathFeedback").textContent="Correct! Nice job!";
-    }else{
-      document.getElementById("mathFeedback").textContent="Not quite! Keep going.";
-    }
+    }else document.getElementById("mathFeedback").textContent="Not quite! Keep going.";
     document.getElementById("mathScore").textContent="Score: "+score;
     input.value="";question();
   }
