@@ -67,8 +67,7 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      background:
-        radial-gradient(circle at center, #25200d 0%, #111 45%, #050505 100%);
+      background: radial-gradient(circle, #25200d 0%, #111 45%, #050505 100%);
       border-bottom: 1px solid #8a7020;
     }
 
@@ -135,7 +134,7 @@
       margin-bottom: 10px;
     }
 
-    /* Games section */
+    /* GAME POSTERS */
 
     #games {
       background: #090909;
@@ -143,29 +142,146 @@
       border-bottom: 1px solid #8a7020;
     }
 
-    .game-card {
-      max-width: 1100px;
-      margin: 35px auto 0;
-      padding: 20px;
-      background: #111;
-      border: 1px solid #d4af37;
-      border-radius: 12px;
-      box-shadow: 0 0 25px rgba(212, 175, 55, 0.08);
+    .game-posters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 35px;
     }
 
-    .game-card h3 {
+    .game-poster {
+      width: 230px;
+      padding: 12px;
+      background: #111;
+      border: 1px solid #8a7020;
+      border-radius: 12px;
+      cursor: pointer;
+      color: white;
+      font-family: inherit;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .game-poster:hover {
+      transform: scale(1.06);
+      border-color: #ffd700;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.35);
+    }
+
+    .game-poster:focus-visible {
+      outline: 3px solid #ffd700;
+      outline-offset: 4px;
+    }
+
+    .poster-art {
+      height: 145px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid #d4af37;
+    }
+
+    .poster-art span {
+      font-size: 42px;
+    }
+
+    .poster-art strong {
+      font-size: 21px;
+      color: #ffd700;
+      letter-spacing: 2px;
+    }
+
+    .poster-art small {
+      font-size: 11px;
+      color: white;
+      letter-spacing: 2px;
+    }
+
+    .krillion-art {
+      background: radial-gradient(circle, #42330a, #090909);
+    }
+
+    .drive-art {
+      background: linear-gradient(135deg, #492b08, #111, #55400b);
+    }
+
+    .burger-art {
+      background: linear-gradient(135deg, #642b08, #171008, #a66b13);
+    }
+
+    .retro-art {
+      background: linear-gradient(135deg, #174b27, #101810, #80602a);
+    }
+
+    .game-poster h3 {
       color: #d4af37;
-      font-size: 26px;
-      margin-bottom: 15px;
+      margin-top: 12px;
+      font-size: 18px;
+    }
+
+    /* GAME PLAYER */
+
+    .game-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.96);
+      padding: 20px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .game-modal.active {
+      display: flex;
+    }
+
+    .game-modal-content {
+      width: 100%;
+      max-width: 1200px;
+      background: #101010;
+      border: 2px solid #d4af37;
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .game-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .game-modal-header h2 {
+      color: #d4af37;
+      margin: 0;
+    }
+
+    .close-game {
+      background: #d4af37;
+      color: black;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 15px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close-game:hover {
+      background: #ffd700;
     }
 
     .gp-frame {
       display: block;
       width: 100%;
-      height: 700px;
+      height: min(75vh, 750px);
       border: 1px solid #d4af37;
       border-radius: 8px;
-      background: #000;
+      background: black;
     }
 
     footer {
@@ -196,12 +312,21 @@
         padding: 55px 5%;
       }
 
-      .gp-frame {
-        height: 550px;
+      .game-poster {
+        width: 100%;
+        max-width: 280px;
       }
 
-      .game-card {
+      .game-modal {
+        padding: 8px;
+      }
+
+      .game-modal-content {
         padding: 10px;
+      }
+
+      .gp-frame {
+        height: 75vh;
       }
     }
   </style>
@@ -222,6 +347,7 @@
 
   <main>
 
+    <!-- HOME -->
     <section class="hero" id="home">
       <div class="welcome">WELCOME TO THE OFFICIAL WEBSITE</div>
       <h1>NGGAMES</h1>
@@ -232,6 +358,7 @@
       <div class="slogan">PLAY. COMPETE. WIN.</div>
     </section>
 
+    <!-- ABOUT -->
     <section class="section" id="about">
       <h2>ABOUT NGGAMES</h2>
       <p>
@@ -241,6 +368,7 @@
       </p>
     </section>
 
+    <!-- FEATURES -->
     <section class="section" id="features">
       <h2>WHAT WE OFFER</h2>
 
@@ -262,45 +390,149 @@
       </div>
     </section>
 
+    <!-- GAME POSTERS -->
     <section class="section" id="games">
       <h2>PLAY GAMES</h2>
-      <p>Choose a game and enjoy!</p>
+      <p>Choose a game to start playing!</p>
 
-      <div class="game-card">
-        <h3>Krillion</h3>
+      <div class="game-posters">
 
-       
-<section class="section" id="games">
-  <h2>PLAY GAMES</h2>
-  <p>Choose a game and enjoy!</p>
+        <button class="game-poster" onclick="openGame('krillion')">
+          <div class="poster-art krillion-art">
+            <span>⚡</span>
+            <strong>KRILLION</strong>
+            <small>CLICK TO PLAY</small>
+          </div>
+          <h3>Krillion</h3>
+        </button>
 
-  <div class="game-card">
-    <h3>Krillion</h3>
-    <iframe
-      class="gp-frame"
-      title="Krillion"
-      allow="fullscreen; autoplay; clipboard-read; clipboard-write; encrypted-media; gamepad; microphone; camera; screen-wake-lock"
-      src="https://pgn.ftp.sh/scramjet/57muao3g/7fk58gmz/https%3A%2F%2Fkrillion.io%2F">
-    </iframe>
-  </div>
+        <button class="game-poster" onclick="openGame('drive-mad')">
+          <div class="poster-art drive-art">
+            <span>🏎️</span>
+            <strong>DRIVE MAD</strong>
+            <small>CLICK TO PLAY</small>
+          </div>
+          <h3>Drive Mad</h3>
+        </button>
 
-  <div class="game-card">
-    <h3>Drive Mad</h3>
-    <iframe
-      class="gp-frame"
-      title="Drive Mad"
-      allow="fullscreen; autoplay; clipboard-read; clipboard-write; encrypted-media; gamepad; microphone; camera; screen-wake-lock"
-      src="https://pgn.ftp.sh/scramjet/57muao3g/l2zgxgln/https%3A%2F%2Felliott964.github.io%2Fpenguin-games%2Fdrive-mad">
-    </iframe>
-  </div>
-</section>
+        <button class="game-poster" onclick="openGame('burger-run')">
+          <div class="poster-art burger-art">
+            <span>🍔</span>
+            <strong>BURGER RUN</strong>
+            <small>CLICK TO PLAY</small>
+          </div>
+          <h3>60 Second Burger Run</h3>
+        </button>
 
+        <button class="game-poster" onclick="openGame('retro-bowl')">
+          <div class="poster-art retro-art">
+            <span>🏈</span>
+            <strong>RETRO BOWL</strong>
+            <small>CLICK TO PLAY</small>
+          </div>
+          <h3>Retro Bowl</h3>
+        </button>
+
+      </div>
+    </section>
 
   </main>
 
+  <!-- GAME PLAYER -->
+  <div
+    class="game-modal"
+    id="gameModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="gameTitle"
+  >
+    <div class="game-modal-content">
+
+      <div class="game-modal-header">
+        <h2 id="gameTitle">Game</h2>
+        <button
+          class="close-game"
+          onclick="closeGame()"
+          aria-label="Close game"
+        >✕</button>
+      </div>
+
+      <iframe
+        id="gameFrame"
+        class="gp-frame"
+        title="Game"
+        allow="fullscreen; autoplay; clipboard-read; clipboard-write; encrypted-media; gamepad; microphone; camera; screen-wake-lock"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
   <footer>
     <p>© 2026 <span>NGGames</span>. All rights reserved.</p>
   </footer>
+
+  <!-- GAME FUNCTIONS -->
+  <script>
+    const games = {
+      "krillion": {
+        title: "Krillion",
+        url: "https://pgn.ftp.sh/scramjet/57muao3g/7fk58gmz/https%3A%2F%2Fkrillion.io%2F"
+      },
+
+      "drive-mad": {
+        title: "Drive Mad",
+        url: "https://pgn.ftp.sh/scramjet/57muao3g/l2zgxgln/https%3A%2F%2Felliott964.github.io%2Fpenguin-games%2Fdrive-mad"
+      },
+
+      "burger-run": {
+        title: "60 Second Burger Run",
+        url: "/misc/60-sec-burger-run/index.html"
+      },
+
+      "retro-bowl": {
+        title: "Retro Bowl",
+        url: "/misc/retro-bowl-game/index.html"
+      }
+    };
+
+    const gameModal = document.getElementById("gameModal");
+    const gameFrame = document.getElementById("gameFrame");
+    const gameTitle = document.getElementById("gameTitle");
+
+    function openGame(gameId) {
+      const game = games[gameId];
+
+      if (!game) return;
+
+      gameTitle.textContent = game.title;
+      gameFrame.src = game.url;
+      gameModal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeGame() {
+      gameModal.classList.remove("active");
+      gameFrame.src = "";
+      document.body.style.overflow = "";
+    }
+
+    gameModal.addEventListener("click", function(event) {
+      if (event.target === gameModal) {
+        closeGame();
+      }
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (
+        event.key === "Escape" &&
+        gameModal.classList.contains("active")
+      ) {
+        closeGame();
+      }
+    });
+  </script>
 
 </body>
 </html>
