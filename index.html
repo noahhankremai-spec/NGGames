@@ -1,0 +1,196 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Play — Browser Arcade</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7fb;color:#17172b;font-family:Arial,sans-serif}
+header,footer{padding:24px 7%;display:flex;justify-content:space-between;align-items:center}
+header{background:#efedff}
+.brand{font-weight:bold;letter-spacing:2px;color:#7457f5}
+nav a{margin-left:20px;color:#555;text-decoration:none}
+.hero{padding:80px 10%;background:#efedff;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+h1{font-size:clamp(48px,8vw,85px);letter-spacing:-5px;margin:10px 0}
+h1 span{color:#7457f5}
+.hero p{color:#777;line-height:1.7}
+.face{background:#c8f169;width:160px;height:160px;border-radius:35px;display:grid;place-items:center;font-size:65px;transform:rotate(-8deg)}
+section.games{padding:65px 8%}
+h2{font-size:36px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border:1px solid #e7e6ef;border-radius:15px;overflow:hidden;padding-bottom:20px}
+.art{height:150px;display:grid;place-items:center;font-size:55px}
+.one{background:#e5f4d0}.two{background:#e7e2ff}.three{background:#ffe9dc}
+.card h3,.card p,.card button{margin-left:20px;margin-right:20px}
+.card p{color:#777;min-height:40px;line-height:1.5}
+button{border:0;background:#17172b;color:white;padding:13px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
+button:hover{background:#7457f5}
+.card button{width:calc(100% - 40px)}
+.about{background:#1b1a30;color:white;padding:55px 8%;line-height:1.8}
+.about p{color:#bbb}
+footer{background:#141326;color:white}
+.modal{position:fixed;inset:0;background:#111025bb;display:none;place-items:center;padding:20px}
+.modal.show{display:grid}
+.dialog{background:white;border-radius:16px;padding:28px;width:min(100%,450px);text-align:center;position:relative}
+.close{position:absolute;right:15px;top:12px;background:#eee;color:#222}
+.score{color:#7457f5;font-weight:bold}
+.target{width:100%;height:130px;background:#f2b45e;margin:15px 0}
+.target.ready{background:#79d69a}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:250px;margin:20px auto}
+.cell{height:75px;font-size:30px;background:#efedff;color:#7457f5}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding:55px 8%}h1{font-size:55px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">▶ PIXEL PLAY</div>
+<nav><a href="#games">Games</a><a href="#about">About</a></nav>
+</header>
+
+<main>
+<section class="hero">
+<div>
+<p>YOUR MINI ARCADE</p>
+<h1>Take a quick<br><span>play break.</span></h1>
+<p>Pick a game, jump right in, and chase a new high score.</p>
+<a href="#games"><button>Explore games ↓</button></a>
+</div>
+<div class="face">:)</div>
+</section>
+
+<section class="games" id="games">
+<p>CHOOSE YOUR GAME</p>
+<h2>The arcade</h2>
+<div class="grid">
+<article class="card">
+<div class="art one">＋ ＋ ＋</div>
+<h3>Tap Rush</h3>
+<p>Click as fast as you can before the timer runs out.</p>
+<button onclick="openGame('tap')">Play now →</button>
+</article>
+<article class="card">
+<div class="art two">🟣</div>
+<h3>Reaction Test</h3>
+<p>Wait for green, then click as quickly as possible.</p>
+<button onclick="openGame('reaction')">Play now →</button>
+</article>
+<article class="card">
+<div class="art three">❎ ⭕</div>
+<h3>Tic-Tac-Toe</h3>
+<p>A classic two-player game.</p>
+<button onclick="openGame('tic')">Play now →</button>
+</article>
+</div>
+</section>
+
+<section class="about" id="about">
+<h2>Made for the in-between moments.</h2>
+<p>Pixel Play is a lightweight browser arcade. Three mini-games, no account required, and easy to customize with GitHub.</p>
+</section>
+</main>
+
+<footer><b>▶ PIXEL PLAY</b><span>Built for fun. Made to remix.</span></footer>
+
+<div class="modal" id="modal">
+<div class="dialog">
+<button class="close" onclick="closeGame()">✕</button>
+<h2 id="title">Game</h2>
+<div id="area"></div>
+</div>
+</div>
+
+<script>
+const modal=document.getElementById('modal');
+const area=document.getElementById('area');
+const title=document.getElementById('title');
+let timer;
+
+function openGame(game){
+modal.classList.add('show');
+if(game==='tap')tapGame();
+if(game==='reaction')reactionGame();
+if(game==='tic')ticGame();
+}
+function closeGame(){
+modal.classList.remove('show');
+clearInterval(timer);
+clearTimeout(timer);
+}
+function tapGame(){
+title.textContent='Tap Rush';
+area.innerHTML='<p>Get as many taps as possible in 10 seconds!</p><p class="score" id="score">SCORE: 0</p><p id="time">Ready?</p><button id="start">Start game</button><button id="tap" hidden>TAP!</button>';
+let score=0,active=false;
+const start=document.getElementById('start');
+const tap=document.getElementById('tap');
+start.onclick=()=>{
+score=0;active=true;start.hidden=true;tap.hidden=false;
+let seconds=10;
+document.getElementById('time').textContent='Time: 10';
+timer=setInterval(()=>{
+seconds--;
+document.getElementById('time').textContent='Time: '+seconds;
+if(seconds<=0){
+clearInterval(timer);active=false;tap.hidden=true;start.hidden=false;start.textContent='Play again';
+document.getElementById('time').textContent='Final score: '+score;
+}
+},1000);
+};
+tap.onclick=()=>{
+if(!active)return;
+score++;
+document.getElementById('score').textContent='SCORE: '+score;
+};
+}
+function reactionGame(){
+title.textContent='Reaction Test';
+area.innerHTML='<p>Wait for green, then click!</p><p id="result" class="score">YOUR TIME: —</p><button id="start">Start test</button><button id="target" class="target" disabled>WAIT...</button>';
+let ready=false,started=0,waiting=false;
+const target=document.getElementById('target');
+const start=document.getElementById('start');
+start.onclick=()=>{
+clearTimeout(timer);ready=false;waiting=true;
+target.disabled=false;target.style.background='#f2b45e';target.textContent='WAIT...';
+timer=setTimeout(()=>{
+ready=true;started=performance.now();target.style.background='#79d69a';target.textContent='CLICK!';
+},1500+Math.random()*2500);
+};
+target.onclick=()=>{
+if(!waiting)return;
+waiting=false;
+if(!ready){
+clearTimeout(timer);target.textContent='Too soon!';
+document.getElementById('result').textContent='FALSE START!';
+}else{
+document.getElementById('result').textContent='YOUR TIME: '+Math.round(performance.now()-started)+' ms';
+target.textContent='NICE!';
+}
+target.disabled=true;
+};
+}
+function ticGame(){
+title.textContent='Tic-Tac-Toe';
+area.innerHTML='<p id="status">X TURN</p><div class="board">'+Array.from({length:9},(_,i)=>'<button class="cell" data-i="'+i+'"></button>').join('')+'</div><button id="reset">New game</button>';
+let board=Array(9).fill(''),turn='X',done=false;
+const cells=[...area.querySelectorAll('.cell')];
+const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+cells.forEach(cell=>cell.onclick=()=>{
+let i=Number(cell.dataset.i);
+if(done||board[i])return;
+board[i]=turn;cell.textContent=turn;
+if(wins.some(line=>line.every(n=>board[n]===turn))){
+document.getElementById('status').textContent=turn+' WINS!';done=true;
+}else if(board.every(Boolean)){
+document.getElementById('status').textContent='DRAW!';done=true;
+}else{
+turn=turn==='X'?'O':'X';
+document.getElementById('status').textContent=turn+' TURN';
+}
+if(done)cells.forEach(c=>c.disabled=true);
+});
+document.getElementById('reset').onclick=()=>ticGame();
+}
+</script>
+</body>
+</html>
