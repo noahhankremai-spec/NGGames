@@ -2,625 +2,287 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NGGames | Play. Compete. Win.</title>
-<style>
-:root {
-  --bg:#080808;
-  --panel:#151515;
-  --gold:#d4af37;
-  --lightgold:#f5d778;
-  --white:#f7f7f7;
-  --muted:#aaa;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-}
-header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:18px 7%;background:#050505;
-  border-bottom:1px solid #55451c;
-  position:sticky;top:0;z-index:5;
-}
-.logo{font-size:27px;font-weight:900;color:var(--gold);letter-spacing:1px}
-.logo span{color:white}
-nav{display:flex;gap:22px}
-nav a{color:#ddd;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--gold)}
-.hero{
-  text-align:center;padding:85px 20px 75px;
-  background:radial-gradient(ellipse at top,#392c0c,#111 48%,#080808 78%);
-}
-.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
-.hero h1{font-size:clamp(42px,8vw,78px);margin:18px 0;font-weight:900}
-.hero h1 span{color:var(--gold)}
-.hero p{color:#bbb;max-width:570px;margin:0 auto 28px;line-height:1.7}
-.btn{
-  display:inline-block;background:var(--gold);color:#080808;
-  padding:13px 25px;border:0;border-radius:7px;
-  font-weight:bold;text-decoration:none;cursor:pointer;
-}
-.btn:hover{background:var(--lightgold)}
-main{max-width:1150px;margin:auto;padding:42px 22px}
-.stats{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:14px;margin:0 0 45px;
-}
-.stat{
-  background:var(--panel);border:1px solid #4b3c18;
-  border-radius:10px;padding:18px;text-align:center;
-}
-.stat strong{display:block;color:var(--gold);font-size:27px}
-.stat small{color:var(--muted)}
-.section-head{
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:14px;margin-bottom:20px;
-}
-h2{margin:0}
-.section-head h2 span{color:var(--gold)}
-#search{
-  background:#171717;color:white;border:1px solid #67521e;
-  border-radius:7px;padding:12px 14px;width:230px;
-}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
-.filter{
-  background:#191919;color:#ddd;border:1px solid #51421c;
-  border-radius:20px;padding:9px 16px;cursor:pointer;
-}
-.filter.active,.filter:hover{background:var(--gold);color:#080808}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-}
-.game-card{
-  background:linear-gradient(145deg,#1c1c1c,#101010);
-  border:1px solid #493b19;border-radius:13px;overflow:hidden;
-  transition:.2s;
-}
-.game-card:hover{
-  transform:translateY(-4px);border-color:var(--gold);
-  box-shadow:0 8px 25px #d4af3720;
-}
-.game-art{
-  height:130px;display:grid;place-items:center;font-size:57px;
-  background:radial-gradient(circle,#382c0e,#171717 72%);
-}
-.game-info{padding:17px}
-.game-info h3{color:var(--gold);margin:0 0 8px}
-.game-info p{font-size:13px;color:#aaa;min-height:34px;line-height:1.5}
-.play-btn{
-  width:100%;padding:11px;border:0;border-radius:6px;
-  background:var(--gold);font-weight:bold;cursor:pointer;
-}
-.play-btn:hover{background:var(--lightgold)}
-#about{text-align:center;margin:65px auto 15px;max-width:680px}
-#about h2{color:var(--gold);margin-bottom:15px}
-#about p{color:#aaa;line-height:1.8}
-footer{
-  border-top:1px solid #493b19;text-align:center;
-  padding:30px 15px;color:#888;font-size:13px;
-}
-footer b{color:var(--gold)}
-.modal{
-  display:none;position:fixed;inset:0;z-index:10;
-  background:#000e;padding:15px;
-  align-items:center;justify-content:center;
-}
-.modal.show{display:flex}
-.dialog{
-  width:min(650px,100%);max-height:94vh;overflow:auto;
-  background:#151515;border:1px solid var(--gold);
-  border-radius:14px;padding:22px;position:relative;
-}
-.dialog h2{color:var(--gold);margin:0 90px 17px 0}
-.close{
-  position:absolute;right:14px;top:12px;
-  background:#292929;color:white;border:1px solid #555;
-  border-radius:6px;padding:8px 12px;cursor:pointer;
-}
-.game-area{text-align:center}
-.game-area p{color:#ccc;line-height:1.5}
-.game-area button{
-  background:var(--gold);color:#080808;border:0;
-  border-radius:6px;padding:10px 15px;font-weight:bold;
-  cursor:pointer;margin:5px;
-}
-.game-area button:hover{background:var(--lightgold)}
-.game-area input{
-  background:#080808;color:white;border:1px solid var(--gold);
-  padding:11px;border-radius:6px;width:130px;text-align:center;
-}
-.big-number{font-size:42px;color:var(--gold);font-weight:bold;margin:15px}
-.board{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:7px;max-width:300px;margin:18px auto;
-}
-.cell{
-  aspect-ratio:1;background:#292929;color:var(--gold);
-  border:1px solid #80651e;border-radius:8px;font-size:34px;
-}
-.memory-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:8px;max-width:340px;margin:18px auto;
-}
-.memory-card{
-  aspect-ratio:1;font-size:25px!important;margin:0!important;
-  padding:0!important;background:#292929!important;
-  color:var(--gold)!important;border:1px solid #80651e!important;
-}
-.memory-card.revealed{background:var(--gold)!important;color:#080808!important}
-#snakeCanvas{
-  width:min(320px,100%);height:auto;
-  background:#050505;border:2px solid var(--gold);
-  touch-action:none;
-}
-.controls button{min-width:48px}
-.drift-frame{
-  width:100%;height:min(68vh,600px);min-height:380px;
-  border:2px solid var(--gold);border-radius:9px;background:#050505;
-}
-.drift-frame iframe{width:100%;height:100%;border:0}
-@media(max-width:600px){
-  header{padding:15px 5%}
-  nav{gap:11px}
-  nav a{font-size:12px}
-  .hero{padding:65px 17px}
-  main{padding:30px 15px}
-  .stats{gap:8px}
-  .stat{padding:13px 5px}
-  .stat strong{font-size:22px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGGames</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #050505;
+      color: white;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #0b0b0b;
+      border-bottom: 2px solid #d4af37;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: #d4af37;
+      font-size: 30px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #d4af37;
+    }
+
+    .hero {
+      min-height: 420px;
+      padding: 90px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at center, #25200d 0%, #111 45%, #050505 100%);
+      border-bottom: 1px solid #8a7020;
+    }
+
+    .hero .welcome {
+      color: #d4af37;
+      font-size: 14px;
+      letter-spacing: 4px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 8vw, 80px);
+      color: #d4af37;
+      letter-spacing: 5px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #ddd;
+      font-size: 18px;
+    }
+
+    .hero .slogan {
+      color: #d4af37;
+      font-weight: bold;
+      letter-spacing: 4px;
+      margin-top: 25px;
+    }
+
+    .section {
+      padding: 75px 8%;
+      text-align: center;
+    }
+
+    .section h2 {
+      color: #d4af37;
+      font-size: 34px;
+      margin-bottom: 20px;
+    }
+
+    .section p {
+      color: #ccc;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 35px;
+    }
+
+    .feature-card {
+      background: #111;
+      border: 1px solid #8a7020;
+      border-radius: 12px;
+      padding: 30px 20px;
+    }
+
+    .feature-card h3 {
+      color: #d4af37;
+      margin-bottom: 10px;
+    }
+
+    /* Games section */
+
+    #games {
+      background: #090909;
+      border-top: 1px solid #8a7020;
+      border-bottom: 1px solid #8a7020;
+    }
+
+    .game-card {
+      max-width: 1100px;
+      margin: 35px auto 0;
+      padding: 20px;
+      background: #111;
+      border: 1px solid #d4af37;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.08);
+    }
+
+    .game-card h3 {
+      color: #d4af37;
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    .gp-frame {
+      display: block;
+      width: 100%;
+      height: 700px;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      background: #000;
+    }
+
+    footer {
+      background: #080808;
+      border-top: 2px solid #d4af37;
+      padding: 25px;
+      text-align: center;
+      color: #888;
+    }
+
+    footer span {
+      color: #d4af37;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .section {
+        padding: 55px 5%;
+      }
+
+      .gp-frame {
+        height: 550px;
+      }
+
+      .game-card {
+        padding: 10px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header>
-  <div class="logo">NG<span>GAMES</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#games">Games</a>
-    <a href="#about">About</a>
-  </nav>
-</header>
+  <header>
+    <div class="logo">NGGames</div>
 
-<section class="hero" id="home">
-  <div class="eyebrow">THE ULTIMATE BROWSER ARCADE</div>
-  <h1>WELCOME TO <span>NGGAMES</span></h1>
-  <p>Play awesome games, beat your high scores, and challenge yourself.
-     No downloads. Just fun.</p>
-  <a class="btn" href="#games">PLAY NOW</a>
-</section>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#games">Games</a>
+    </nav>
+  </header>
 
-<main>
-  <section class="stats">
-    <div class="stat"><strong>8</strong><small>Games to Play</small></div>
-    <div class="stat"><strong>FREE</strong><small>Always Fun</small></div>
-    <div class="stat"><strong>∞</strong><small>Play Again</small></div>
-  </section>
+  <main>
 
-  <section id="games">
-    <div class="section-head">
-      <h2>CHOOSE YOUR <span style="color:#d4af37">GAME</span></h2>
-      <input id="search" type="search" placeholder="Search games..." oninput="renderGames()">
-    </div>
-    <div class="filters">
-      <button class="filter active" onclick="setFilter('all',this)">All Games</button>
-      <button class="filter" onclick="setFilter('quick',this)">Quick Games</button>
-      <button class="filter" onclick="setFilter('puzzle',this)">Puzzle</button>
-      <button class="filter" onclick="setFilter('arcade',this)">Arcade</button>
-    </div>
-    <div class="grid" id="gameGrid"></div>
-  </section>
+    <section class="hero" id="home">
+      <div class="welcome">WELCOME TO THE OFFICIAL WEBSITE</div>
+      <h1>NGGAMES</h1>
+      <p>
+        Welcome to NGGames. Your destination for entertainment,
+        creativity, and gaming.
+      </p>
+      <div class="slogan">PLAY. COMPETE. WIN.</div>
+    </section>
 
-  <section id="about">
-    <h2>ABOUT NGGAMES</h2>
-    <p>Welcome to NGGames! This is your place to play fun browser games.
-       Pick a game, test your skills, and see how far you can go.
-       Built for gamers. Made for fun.</p>
-  </section>
-</main>
+    <section class="section" id="about">
+      <h2>ABOUT NGGAMES</h2>
+      <p>
+        NGGames is a place for fun, entertainment, and creativity.
+        Explore the website, play games, and enjoy your experience.
+        We're always looking to make NGGames better.
+      </p>
+    </section>
 
-<footer>
-  <b>NGGames</b> — PLAY. COMPETE. WIN.<br><br>
-  Made for gamers. © 2026 NGGames
-</footer>
+    <section class="section" id="features">
+      <h2>WHAT WE OFFER</h2>
 
-<div class="modal" id="modal" onclick="if(event.target===this)closeGame()">
-  <div class="dialog">
-    <button class="close" onclick="closeGame()">✕ Close</button>
-    <h2 id="gameTitle">Game</h2>
-    <div class="game-area" id="gameArea"></div>
-  </div>
-</div>
+      <div class="features">
+        <div class="feature-card">
+          <h3>Gaming</h3>
+          <p>Enjoy games and have fun whenever you visit.</p>
+        </div>
 
-<script>
-const games=[
- {id:"driftboss",name:"Drift Boss",emoji:"🏎️",desc:"Drift around tricky corners and avoid falling!",category:"arcade"},
- {id:"reaction",name:"Reaction Test",emoji:"🎯",desc:"Test how fast your reactions are.",category:"quick"},
- {id:"tic",name:"Tic-Tac-Toe",emoji:"❌",desc:"Can you beat the computer?",category:"puzzle"},
- {id:"memory",name:"Memory Match",emoji:"🧠",desc:"Find all matching pairs.",category:"puzzle"},
- {id:"rps",name:"Rock Paper Scissors",emoji:"✊",desc:"Challenge the computer.",category:"quick"},
- {id:"guess",name:"Number Guess",emoji:"🔢",desc:"Guess the secret number.",category:"puzzle"},
- {id:"snake",name:"Snake",emoji:"🐍",desc:"Eat the dots and grow longer.",category:"arcade"},
- {id:"math",name:"Quick Math",emoji:"➗",desc:"Solve as many math problems as you can.",category:"quick"}
-];
+        <div class="feature-card">
+          <h3>Creativity</h3>
+          <p>A place built around fun ideas and entertainment.</p>
+        </div>
 
-const grid=document.getElementById("gameGrid");
-const modal=document.getElementById("modal");
-const area=document.getElementById("gameArea");
-const title=document.getElementById("gameTitle");
-let activeFilter="all";
-let cleanup=()=>{};
+        <div class="feature-card">
+          <h3>Community</h3>
+          <p>Welcome to the NGGames community.</p>
+        </div>
+      </div>
+    </section>
 
-function renderGames(){
-  const search=document.getElementById("search").value.toLowerCase();
-  const shown=games.filter(g=>
-    (activeFilter==="all"||g.category===activeFilter)&&
-    (g.name.toLowerCase().includes(search)||g.desc.toLowerCase().includes(search))
-  );
-  grid.innerHTML="";
-  shown.forEach(g=>{
-    const card=document.createElement("article");
-    card.className="game-card";
-    card.innerHTML=`
-      <div class="game-art">${g.emoji}</div>
-      <div class="game-info">
-        <h3>${g.name}</h3>
-        <p>${g.desc}</p>
-        <button class="play-btn">PLAY GAME →</button>
-      </div>`;
-    card.querySelector("button").onclick=()=>openGame(g.id);
-    grid.appendChild(card);
-  });
-  if(!shown.length)grid.innerHTML='<p style="color:#aaa">No games found.</p>';
-}
-function setFilter(filter,button){
-  activeFilter=filter;
-  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  renderGames();
-}
-function setGame(html){area.innerHTML=html;}
-function closeGame(){
-  cleanup();cleanup=()=>{};
-  modal.classList.remove("show");
-  area.innerHTML="";
-}
-function openGame(id){
-  closeGame();
-  modal.classList.add("show");
-  const game=games.find(g=>g.id===id);
-  title.textContent=game.name;
-  const launch={
-    driftboss:driftBossGame,
-    reaction:reactionGame,
-    tic:ticGame,
-    memory:memoryGame,
-    rps:rpsGame,
-    guess:guessGame,
-    snake:snakeGame,
-    math:mathGame
-  };
-  launch[id]();
-}
+    <section class="section" id="games">
+      <h2>PLAY GAMES</h2>
+      <p>Choose a game and enjoy!</p>
 
-// DRIFT BOSS
-function driftBossGame(){
-  setGame(`
-    <p>Drift around corners, collect coins, and try not to fall!</p>
-    <div class="drift-frame">
-      <iframe
-        src="https://driftboss.io/drift-boss.embed"
-        title="Drift Boss"
-        allow="fullscreen; autoplay"
-        allowfullscreen>
-      </iframe>
-    </div>
-    <p style="color:#d4af37">PC: Hold the mouse button or Space to drift right.
-    Release to drift left. Mobile: Touch and release.</p>
-    <p>If the game cannot load here, open
-      <a href="https://driftboss.io/" target="_blank" rel="noopener"
-      style="color:#d4af37">Drift Boss directly</a>.
-    </p>
-  `);
-}
+      <div class="game-card">
+        <h3>Krillion</h3>
 
-// REACTION TEST
-function reactionGame(){
-  let state="ready",start=0,timeout;
-  setGame(`<p>Wait until the button turns gold, then click as fast as possible.</p>
-    <button id="reactionBtn" style="width:100%;height:145px;font-size:22px">START</button>
-    <p id="reactionResult">Your reaction time will appear here.</p>`);
-  const btn=document.getElementById("reactionBtn");
-  const result=document.getElementById("reactionResult");
-  btn.onclick=()=>{
-    if(state==="ready"){
-      state="waiting";btn.textContent="WAIT...";
-      btn.style.background="#a33";
-      timeout=setTimeout(()=>{
-        state="go";start=performance.now();
-        btn.textContent="CLICK NOW!";btn.style.background="#d4af37";
-      },1000+Math.random()*3000);
-    }else if(state==="waiting"){
-      clearTimeout(timeout);state="ready";
-      btn.textContent="Too soon! Try again";btn.style.background="#d4af37";
-      result.textContent="Jumped the gun! Click to restart.";
-    }else{
-      const ms=Math.round(performance.now()-start);
-      state="ready";btn.textContent="PLAY AGAIN";btn.style.background="#d4af37";
-      result.textContent="Your reaction time: "+ms+" ms!";
-    }
-  };
-  cleanup=()=>clearTimeout(timeout);
-}
+        <iframe
+          class="gp-frame"
+          title="Krillion"
+          allow="fullscreen; autoplay; clipboard-read; clipboard-write; encrypted-media; gamepad; microphone; camera; screen-wake-lock"
+          src="https://pgn.ftp.sh/scramjet/57muao3g/7fk58gmz/https%3A%2F%2Fkrillion.io%2F">
+        </iframe>
+      </div>
+    </section>
 
-// TIC TAC TOE
-function ticGame(){
-  let board=Array(9).fill(""),over=false;
-  setGame(`<p>You are X. The computer is O.</p>
-    <div class="board" id="ticBoard"></div>
-    <p id="ticResult">Your turn!</p>
-    <button id="ticReset">New Game</button>`);
-  const boardEl=document.getElementById("ticBoard");
-  const result=document.getElementById("ticResult");
-  function winner(){
-    const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    for(const [a,b,c] of lines)if(board[a]&&board[a]===board[b]&&board[a]===board[c])return board[a];
-    return board.every(Boolean)?"draw":null;
-  }
-  function draw(){
-    boardEl.innerHTML="";
-    board.forEach((v,i)=>{
-      const cell=document.createElement("button");
-      cell.className="cell";cell.textContent=v;
-      cell.onclick=()=>play(i);boardEl.appendChild(cell);
-    });
-  }
-  function finish(){
-    const w=winner();
-    if(w){over=true;result.textContent=w==="draw"?"It's a draw!":w==="X"?"You win!":"Computer wins!";}
-    return !!w;
-  }
-  function play(i){
-    if(over||board[i])return;
-    board[i]="X";draw();if(finish())return;
-    const empty=board.map((v,i)=>v?null:i).filter(v=>v!==null);
-    board[empty[Math.floor(Math.random()*empty.length)]]="O";
-    draw();finish();
-  }
-  document.getElementById("ticReset").onclick=()=>{
-    board=Array(9).fill("");over=false;result.textContent="Your turn!";draw();
-  };
-  draw();
-}
+  </main>
 
-// MEMORY MATCH
-function memoryGame(){
-  const symbols=["🍒","🍋","🍇","🍉","⭐","🎁","💎","🔥"];
-  let cards,first=null,locked=false,matches=0,timer;
-  setGame(`<p>Find all 8 matching pairs.</p>
-    <p id="memoryScore">Matches: 0 / 8</p>
-    <div class="memory-grid" id="memoryGrid"></div>
-    <button id="memoryReset">Restart</button>`);
-  const box=document.getElementById("memoryGrid");
-  function reset(){
-    clearTimeout(timer);
-    cards=[...symbols,...symbols].sort(()=>Math.random()-.5);
-    first=null;locked=false;matches=0;
-    document.getElementById("memoryScore").textContent="Matches: 0 / 8";
-    draw();
-  }
-  function draw(){
-    box.innerHTML="";
-    cards.forEach((symbol,i)=>{
-      const b=document.createElement("button");
-      b.className="memory-card";b.textContent="?";
-      b.onclick=()=>{
-        if(locked||b.classList.contains("revealed"))return;
-        b.textContent=symbol;b.classList.add("revealed");
-        if(first===null){first={i,b};return;}
-        const second={i,b};locked=true;
-        if(cards[first.i]===cards[second.i]){
-          matches++;first=null;locked=false;
-          document.getElementById("memoryScore").textContent="Matches: "+matches+" / 8";
-          if(matches===8)document.getElementById("memoryScore").textContent="You found them all! 🎉";
-        }else{
-          const old=first;
-          timer=setTimeout(()=>{
-            old.b.textContent="?";old.b.classList.remove("revealed");
-            second.b.textContent="?";second.b.classList.remove("revealed");
-            first=null;locked=false;
-          },750);
-        }
-      };
-      box.appendChild(b);
-    });
-  }
-  document.getElementById("memoryReset").onclick=reset;
-  reset();cleanup=()=>clearTimeout(timer);
-}
+  <footer>
+    <p>© 2026 <span>NGGames</span>. All rights reserved.</p>
+  </footer>
 
-// ROCK PAPER SCISSORS
-function rpsGame(){
-  let score=0,cpuScore=0;
-  setGame(`<p>Choose your move!</p>
-    <div style="font-size:40px">
-      <button data-move="rock">✊</button>
-      <button data-move="paper">✋</button>
-      <button data-move="scissors">✌️</button>
-    </div>
-    <h3 id="rpsResult">Ready to play?</h3>
-    <p id="rpsScore">You 0 - 0 Computer</p>`);
-  const moves=["rock","paper","scissors"];
-  area.querySelectorAll("[data-move]").forEach(btn=>{
-    btn.onclick=()=>{
-      const you=btn.dataset.move;
-      const cpu=moves[Math.floor(Math.random()*3)];
-      let message;
-      if(you===cpu)message="It's a tie!";
-      else if((you==="rock"&&cpu==="scissors")||
-              (you==="paper"&&cpu==="rock")||
-              (you==="scissors"&&cpu==="paper")){
-        message="You win this round!";score++;
-      }else{message="Computer wins this round!";cpuScore++;}
-      document.getElementById("rpsResult").textContent=you+" vs "+cpu+" — "+message;
-      document.getElementById("rpsScore").textContent=`You ${score} - ${cpuScore} Computer`;
-    };
-  });
-}
-
-// NUMBER GUESS
-function guessGame(){
-  let secret=Math.floor(Math.random()*100)+1,tries=0,over=false;
-  setGame(`<p>I'm thinking of a number from 1 to 100. Can you guess it?</p>
-    <input id="guessInput" type="number" min="1" max="100" placeholder="1–100">
-    <button id="guessBtn">GUESS</button>
-    <p id="guessResult">Enter a number to begin.</p>
-    <p id="guessTries">Attempts: 0</p>
-    <button id="guessReset">New Number</button>`);
-  const input=document.getElementById("guessInput");
-  function guess(){
-    const n=Number(input.value);
-    if(over)return;
-    if(!Number.isInteger(n)||n<1||n>100){
-      document.getElementById("guessResult").textContent="Enter a whole number from 1 to 100.";
-      return;
-    }
-    tries++;
-    const result=document.getElementById("guessResult");
-    if(n===secret){result.textContent="🎉 Correct! You got it in "+tries+" attempts!";over=true;}
-    else result.textContent=n<secret?"Too low! Try higher.":"Too high! Try lower.";
-    document.getElementById("guessTries").textContent="Attempts: "+tries;
-    input.value="";
-  }
-  document.getElementById("guessBtn").onclick=guess;
-  input.onkeydown=e=>{if(e.key==="Enter")guess();};
-  document.getElementById("guessReset").onclick=()=>{
-    secret=Math.floor(Math.random()*100)+1;tries=0;over=false;
-    document.getElementById("guessResult").textContent="New number ready!";
-    document.getElementById("guessTries").textContent="Attempts: 0";
-    input.value="";
-  };
-}
-
-// SNAKE
-function snakeGame(){
-  setGame(`<p>Use arrow keys or the buttons to move. Eat the gold dots!</p>
-    <canvas id="snakeCanvas" width="320" height="320"></canvas>
-    <p id="snakeScore">Score: 0</p>
-    <div class="controls">
-      <button data-dir="up">▲</button><br>
-      <button data-dir="left">◀</button>
-      <button data-dir="down">▼</button>
-      <button data-dir="right">▶</button>
-    </div>
-    <button id="snakeRestart">Restart</button>`);
-  const canvas=document.getElementById("snakeCanvas");
-  const ctx=canvas.getContext("2d");
-  const size=16,cells=20;
-  let snake,dir,next,food,score,over,interval;
-  function placeFood(){
-    do{food={x:Math.floor(Math.random()*cells),y:Math.floor(Math.random()*cells)};}
-    while(snake.some(p=>p.x===food.x&&p.y===food.y));
-  }
-  function draw(){
-    ctx.fillStyle="#050505";ctx.fillRect(0,0,320,320);
-    ctx.fillStyle="#d4af37";ctx.fillRect(food.x*size,food.y*size,size-2,size-2);
-    snake.forEach((p,i)=>{
-      ctx.fillStyle=i===0?"#f5d778":"#b18b24";
-      ctx.fillRect(p.x*size,p.y*size,size-2,size-2);
-    });
-  }
-  function step(){
-    if(over)return;
-    dir=next;
-    const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
-    const eating=head.x===food.x&&head.y===food.y;
-    const body=eating?snake:snake.slice(0,-1);
-    if(head.x<0||head.y<0||head.x>=cells||head.y>=cells||body.some(p=>p.x===head.x&&p.y===head.y)){
-      over=true;clearInterval(interval);
-      document.getElementById("snakeScore").textContent="Game over! Score: "+score;
-      return;
-    }
-    snake.unshift(head);
-    if(eating){
-      score++;placeFood();
-      document.getElementById("snakeScore").textContent="Score: "+score;
-    }else snake.pop();
-    draw();
-  }
-  function change(d){
-    if(d==="up"&&dir.y!==1)next={x:0,y:-1};
-    if(d==="down"&&dir.y!==-1)next={x:0,y:1};
-    if(d==="left"&&dir.x!==1)next={x:-1,y:0};
-    if(d==="right"&&dir.x!==-1)next={x:1,y:0};
-  }
-  function key(e){
-    const map={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};
-    if(map[e.key]){e.preventDefault();change(map[e.key]);}
-  }
-  function start(){
-    clearInterval(interval);
-    snake=[{x:10,y:10}];dir={x:1,y:0};next={x:1,y:0};
-    score=0;over=false;placeFood();draw();
-    document.getElementById("snakeScore").textContent="Score: 0";
-    interval=setInterval(step,130);
-  }
-  window.addEventListener("keydown",key);
-  area.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>change(b.dataset.dir));
-  document.getElementById("snakeRestart").onclick=start;
-  start();
-  cleanup=()=>{clearInterval(interval);window.removeEventListener("keydown",key);};
-}
-
-// QUICK MATH
-function mathGame(){
-  let score=0,time=30,answer=0,interval;
-  setGame(`<p>Solve as many problems as you can in 30 seconds!</p>
-    <p id="mathTime">Time: 30</p>
-    <div class="big-number" id="mathQuestion"></div>
-    <input id="mathInput" type="number" placeholder="Answer">
-    <button id="mathSubmit">SUBMIT</button>
-    <p id="mathFeedback">Ready?</p>
-    <p id="mathScore">Score: 0</p>`);
-  const input=document.getElementById("mathInput");
-  function question(){
-    const a=Math.floor(Math.random()*12)+1;
-    const b=Math.floor(Math.random()*12)+1;
-    const op=["+","-","×"][Math.floor(Math.random()*3)];
-    answer=op==="+"?a+b:op==="-"?a-b:a*b;
-    document.getElementById("mathQuestion").textContent=`${a} ${op} ${b}`;
-  }
-  function submit(){
-    if(time<=0||input.value==="")return;
-    if(Number(input.value)===answer){
-      score++;
-      document.getElementById("mathFeedback").textContent="Correct! Nice job!";
-    }else document.getElementById("mathFeedback").textContent="Not quite! Keep going.";
-    document.getElementById("mathScore").textContent="Score: "+score;
-    input.value="";question();
-  }
-  document.getElementById("mathSubmit").onclick=submit;
-  input.onkeydown=e=>{if(e.key==="Enter")submit();};
-  question();
-  interval=setInterval(()=>{
-    time--;
-    document.getElementById("mathTime").textContent="Time: "+time;
-    if(time<=0){
-      clearInterval(interval);
-      document.getElementById("mathFeedback").textContent="Time's up! Final score: "+score;
-      input.disabled=true;
-      document.getElementById("mathSubmit").disabled=true;
-    }
-  },1000);
-  cleanup=()=>clearInterval(interval);
-}
-
-renderGames();
-</script>
 </body>
 </html>
