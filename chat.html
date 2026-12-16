@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat room | NGGames</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="snow.js" defer></script>
+  <script type="module" src="chat.js"></script>
+</head>
+<body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">NG<span>Games</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="chat.html">Chat room</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <h1 class="page-title">NGGames chat</h1>
+    <p class="page-intro">Sign in to message players or create a group chat.</p>
+
+    <section class="auth-panel panel" id="authPanel">
+      <h2 id="authHeading">Sign in</h2>
+      <form id="authForm">
+        <label id="handleLabel" class="hidden">
+          Player handle
+          <input id="handleInput" type="text" placeholder="e.g. gamer_21" maxlength="20">
+        </label>
+        <label>
+          Email
+          <input id="emailInput" type="email" required autocomplete="email">
+        </label>
+        <label>
+          Password
+          <input id="passwordInput" type="password" required minlength="6" autocomplete="current-password">
+        </label>
+        <button class="button" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <button class="text-button" id="switchAuth" type="button">Create an account</button>
+      <p class="status" id="authStatus" role="status"></p>
+    </section>
+
+    <section class="chat-app hidden" id="chatApp">
+      <aside class="chat-sidebar panel">
+        <div class="account-row">
+          <div>
+            <strong id="playerName">Player</strong>
+            <span id="playerHandle" class="muted"></span>
+          </div>
+          <button class="small-button" id="signOut" type="button">Sign out</button>
+        </div>
+
+        <form id="dmForm" class="mini-form">
+          <h2>Start a DM</h2>
+          <label>
+            Player handle
+            <input id="dmHandle" type="text" placeholder="Enter their handle" required>
+          </label>
+          <button class="small-button" type="submit">Find player</button>
+        </form>
+
+        <form id="groupForm" class="mini-form">
+          <h2>Create a group</h2>
+          <label>
+            Group name
+            <input id="groupName" type="text" maxlength="50" placeholder="e.g. Game Night" required>
+          </label>
+          <label>
+            Member handles
+            <input id="groupHandles" type="text" placeholder="alex, gamer_21" required>
+          </label>
+          <p class="small-note">Separate handles with commas. You’ll be added to the group too.</p>
+          <button class="small-button" type="submit">Create group</button>
+        </form>
+
+        <h2 class="list-heading">Your chats</h2>
+        <div id="chatList" class="chat-list"></div>
+      </aside>
+
+      <section class="conversation panel">
+        <div class="conversation-header">
+          <h2 id="conversationTitle">Choose a chat</h2>
+        </div>
+        <div id="messages" class="messages">
+          <p class="empty-state">Select a chat or start a new DM or group.</p>
+        </div>
+        <form id="messageForm" class="message-form">
+          <input id="messageInput" type="text" maxlength="2000" placeholder="Write a message..." autocomplete="off" disabled>
+          <button class="button" id="sendButton" type="submit" disabled>Send</button>
+        </form>
+      </section>
+    </section>
+
+    <p class="status" id="appStatus" role="status"></p>
+  </main>
+
+  <footer>© 2026 <span>NGGames</span>. All rights reserved.</footer>
+</body>
+</html>
