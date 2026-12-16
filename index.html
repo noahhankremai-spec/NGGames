@@ -9,8 +9,7 @@
   <style>
     :root {
       --background: #080807;
-      --surface: rgba(17, 17, 15, 0.88);
-      --surface-light: rgba(25, 24, 20, 0.9);
+      --surface: rgba(17, 17, 15, 0.9);
       --gold-dark: #806329;
       --gold: #a4863d;
       --gold-light: #c2a45a;
@@ -28,7 +27,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 85px;
     }
 
     body {
@@ -44,11 +43,6 @@
 
     body.modal-open {
       overflow: hidden;
-    }
-
-    a,
-    button {
-      -webkit-tap-highlight-color: transparent;
     }
 
     a:focus-visible,
@@ -82,8 +76,8 @@
       align-items: center;
       gap: 24px;
       padding: 16px max(6%, calc((100% - var(--page-width)) / 2));
-      background: rgba(8, 8, 7, 0.88);
       border-bottom: 1px solid var(--border);
+      background: rgba(8, 8, 7, 0.9);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       z-index: 5;
@@ -126,17 +120,16 @@
     }
 
     .hero {
-      position: relative;
       display: grid;
       min-height: 590px;
       place-items: center;
       padding: 90px 24px;
       overflow: hidden;
-      text-align: center;
       border-bottom: 1px solid var(--border);
       background:
         radial-gradient(ellipse at center, rgba(99, 75, 25, 0.28), transparent 58%),
         linear-gradient(180deg, rgba(8, 8, 7, 0.38), rgba(8, 8, 7, 0.8));
+      text-align: center;
     }
 
     .hero-content {
@@ -187,7 +180,7 @@
       font-size: clamp(16px, 2vw, 19px);
     }
 
-    .hero .slogan {
+    .slogan {
       margin-top: 24px;
       color: var(--gold-light);
       font-size: 12px;
@@ -216,7 +209,7 @@
       font-size: 14px;
       font-weight: 800;
       text-decoration: none;
-      transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, filter 0.2s ease;
     }
 
     .button:hover {
@@ -225,7 +218,7 @@
     }
 
     .button-secondary {
-      background: rgba(12, 12, 10, 0.6);
+      background: rgba(12, 12, 10, 0.7);
       color: var(--gold-light);
     }
 
@@ -301,10 +294,12 @@
       max-width: none;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      background: rgba(10, 10, 9, 0.76);
+      background: rgba(10, 10, 9, 0.78);
     }
 
-    #games > * {
+    #games > .section-heading,
+    #games > .section-intro,
+    #games > .game-posters {
       max-width: var(--page-width);
       margin-right: auto;
       margin-left: auto;
@@ -319,6 +314,7 @@
     }
 
     .game-poster {
+      display: block;
       width: 100%;
       padding: 12px;
       overflow: hidden;
@@ -329,6 +325,7 @@
       cursor: pointer;
       font-family: inherit;
       text-align: left;
+      text-decoration: none;
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
@@ -417,7 +414,7 @@
     footer {
       padding: 24px;
       border-top: 1px solid var(--border);
-      background: rgba(7, 7, 6, 0.88);
+      background: rgba(7, 7, 6, 0.9);
       color: #918f86;
       text-align: center;
     }
@@ -466,6 +463,23 @@
       font-size: 20px;
     }
 
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .open-game-tab {
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .open-game-tab:hover {
+      text-decoration: underline;
+    }
+
     .close-game {
       display: grid;
       width: 42px;
@@ -479,7 +493,6 @@
       cursor: pointer;
       font-size: 20px;
       font-weight: 800;
-      transition: background 0.2s ease;
     }
 
     .close-game:hover {
@@ -493,6 +506,13 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #000;
+    }
+
+    .embed-hint {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
     }
 
     @media (max-width: 850px) {
@@ -529,7 +549,7 @@
         letter-spacing: 2px;
       }
 
-      .hero .slogan {
+      .slogan {
         letter-spacing: 3px;
       }
 
@@ -581,6 +601,11 @@
         max-width: 250px;
         margin-right: auto;
         margin-left: auto;
+      }
+
+      .open-game-tab {
+        max-width: 105px;
+        text-align: right;
       }
     }
 
@@ -671,17 +696,24 @@
       <p class="section-intro">Choose a game to start playing.</p>
 
       <div class="game-posters">
-        <button class="game-poster" type="button" data-game="krillion" aria-label="Play Krillion">
+        <!-- Krillion opens directly in a new tab instead of an iframe. -->
+        <a
+          class="game-poster"
+          href="https://krillion.io/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Play Krillion in a new tab"
+        >
           <div class="poster-art krillion-art">
             <span aria-hidden="true">⚡</span>
             <strong>KRILLION</strong>
             <small>CLICK TO PLAY</small>
           </div>
           <h3>Krillion</h3>
-          <span class="play-label">Play now →</span>
-        </button>
+          <span class="play-label">Play in new tab →</span>
+        </a>
 
-        <button class="game-poster" type="button" data-game="drive-mad" aria-label="Play Drive Mad">
+        <button class="game-poster" type="button" data-game="drive-mad">
           <div class="poster-art drive-art">
             <span aria-hidden="true">🏎️</span>
             <strong>DRIVE MAD</strong>
@@ -691,7 +723,7 @@
           <span class="play-label">Play now →</span>
         </button>
 
-        <button class="game-poster" type="button" data-game="burger-run" aria-label="Play 60 Second Burger Run">
+        <button class="game-poster" type="button" data-game="burger-run">
           <div class="poster-art burger-art">
             <span aria-hidden="true">🍔</span>
             <strong>BURGER RUN</strong>
@@ -701,7 +733,7 @@
           <span class="play-label">Play now →</span>
         </button>
 
-        <button class="game-poster" type="button" data-game="retro-bowl" aria-label="Play Retro Bowl">
+        <button class="game-poster" type="button" data-game="retro-bowl">
           <div class="poster-art retro-art">
             <span aria-hidden="true">🏈</span>
             <strong>RETRO BOWL</strong>
@@ -725,16 +757,37 @@
     <div class="game-modal-content">
       <div class="game-modal-header">
         <h2 id="gameTitle">Game</h2>
-        <button class="close-game" id="closeGame" type="button" aria-label="Close game">✕</button>
+
+        <div class="modal-actions">
+          <a
+            class="open-game-tab"
+            id="openGameInTab"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Open in new tab ↗</a>
+
+          <button
+            class="close-game"
+            id="closeGame"
+            type="button"
+            aria-label="Close game"
+          >✕</button>
+        </div>
       </div>
 
       <iframe
         id="gameFrame"
         class="gp-frame"
         title="Game"
-        allow="fullscreen; autoplay; clipboard-read; clipboard-write; encrypted-media; gamepad; microphone; camera; screen-wake-lock"
+        src="about:blank"
+        allow="fullscreen; autoplay; clipboard-read; clipboard-write; encrypted-media; gamepad"
         allowfullscreen>
       </iframe>
+
+      <p class="embed-hint">
+        If the game does not load here, select “Open in new tab.”
+      </p>
     </div>
   </div>
 
@@ -744,11 +797,6 @@
 
   <script>
     const games = {
-      "krillion": {
-  title: "Krillion",
-  url: "https://pgn.ftp.sh/scramjet/f7d9xle8/2z7sy257/https%3A%2F%2Fkrillion.io%2F"
-},
-      },
       "drive-mad": {
         title: "Drive Mad",
         url: "https://pgn.ftp.sh/scramjet/57muao3g/l2zgxgln/https%3A%2F%2Felliott964.github.io%2Fpenguin-games%2Fdrive-mad"
@@ -766,6 +814,7 @@
     const gameModal = document.getElementById("gameModal");
     const gameFrame = document.getElementById("gameFrame");
     const gameTitle = document.getElementById("gameTitle");
+    const openGameInTab = document.getElementById("openGameInTab");
     const closeGameButton = document.getElementById("closeGame");
     let previousFocus = null;
 
@@ -777,6 +826,8 @@
       gameTitle.textContent = game.title;
       gameFrame.title = game.title;
       gameFrame.src = game.url;
+      openGameInTab.href = game.url;
+
       gameModal.classList.add("active");
       gameModal.setAttribute("aria-hidden", "false");
       document.body.classList.add("modal-open");
@@ -795,45 +846,30 @@
       }
     }
 
-    document.querySelectorAll("[data-game]").forEach((button) => {
-      button.addEventListener("click", () => openGame(button.dataset.game));
+    document.querySelectorAll("button[data-game]").forEach((button) => {
+      button.addEventListener("click", () => {
+        openGame(button.dataset.game);
+      });
     });
 
     closeGameButton.addEventListener("click", closeGame);
 
     gameModal.addEventListener("click", (event) => {
-      if (event.target === gameModal) closeGame();
+      if (event.target === gameModal) {
+        closeGame();
+      }
     });
 
     document.addEventListener("keydown", (event) => {
-      if (!gameModal.classList.contains("active")) return;
-
-      if (event.key === "Escape") {
-        event.preventDefault();
+      if (event.key === "Escape" && gameModal.classList.contains("active")) {
         closeGame();
-      }
-
-      if (event.key === "Tab") {
-        const focusable = gameModal.querySelectorAll(
-          'button:not([disabled]), iframe, [href], [tabindex]:not([tabindex="-1"])'
-        );
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
       }
     });
 
-    // Animated background snowfall
+    // Animated falling snow in the background.
     const snowCanvas = document.getElementById("snowCanvas");
     const snowContext = snowCanvas.getContext("2d");
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let snowflakes = [];
     let canvasWidth = 0;
@@ -869,16 +905,11 @@
       snowContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
       createSnowflakes();
-      renderSnow(lastFrameTime);
+      drawSnow(performance.now(), 16.67);
     }
 
-    function renderSnow(timestamp) {
-      const elapsed = lastFrameTime
-        ? Math.min(timestamp - lastFrameTime, 40)
-        : 16.67;
-      const frameScale = elapsed / 16.67;
-
-      lastFrameTime = timestamp;
+    function drawSnow(timestamp, elapsed) {
+      const frameScale = Math.min(elapsed, 40) / 16.67;
       snowContext.clearRect(0, 0, canvasWidth, canvasHeight);
 
       snowflakes.forEach((flake) => {
@@ -887,7 +918,7 @@
         snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
         snowContext.fill();
 
-        if (!motionPreference.matches) {
+        if (!reducedMotion.matches) {
           flake.y += flake.speed * frameScale;
           flake.x += (
             flake.drift + Math.sin(timestamp / 900 + flake.phase) * 0.18
@@ -905,23 +936,25 @@
     }
 
     function animateSnow(timestamp) {
-      renderSnow(timestamp);
+      const elapsed = lastFrameTime ? timestamp - lastFrameTime : 16.67;
+      lastFrameTime = timestamp;
+      drawSnow(timestamp, elapsed);
 
-      if (!motionPreference.matches) {
+      if (!reducedMotion.matches) {
         animationFrameId = requestAnimationFrame(animateSnow);
       }
     }
 
-    function updateMotionPreference() {
+    function updateSnowMotion() {
       if (animationFrameId !== null) {
         cancelAnimationFrame(animationFrameId);
         animationFrameId = null;
       }
 
-      lastFrameTime = performance.now();
+      lastFrameTime = 0;
 
-      if (motionPreference.matches) {
-        renderSnow(lastFrameTime);
+      if (reducedMotion.matches) {
+        drawSnow(performance.now(), 16.67);
       } else {
         animationFrameId = requestAnimationFrame(animateSnow);
       }
@@ -929,15 +962,15 @@
 
     window.addEventListener("resize", resizeSnowCanvas);
 
-    if (motionPreference.addEventListener) {
-      motionPreference.addEventListener("change", updateMotionPreference);
+    if (reducedMotion.addEventListener) {
+      reducedMotion.addEventListener("change", updateSnowMotion);
     } else {
-      motionPreference.addListener(updateMotionPreference);
+      reducedMotion.addListener(updateSnowMotion);
     }
 
     resizeSnowCanvas();
 
-    if (!motionPreference.matches) {
+    if (!reducedMotion.matches) {
       animationFrameId = requestAnimationFrame(animateSnow);
     }
   </script>
