@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games | NGGames</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="snow.js" defer></script>
+  <script src="games.js" defer></script>
+</head>
+<body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">NG<span>Games</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="chat.html">Chat room</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <h1 class="page-title">Play games</h1>
+    <p class="page-intro">Choose a game to start playing.</p>
+
+    <div class="game-grid">
+      <a class="game-card" href="https://krillion.io/" target="_blank" rel="noopener noreferrer">
+        <div class="game-art krillion-art"><span>⚡</span><strong>KRILLION</strong></div>
+        <h2>Krillion</h2>
+        <span class="card-link">Play in new tab →</span>
+      </a>
+
+      <button class="game-card" type="button" data-game="drive-mad">
+        <div class="game-art drive-art"><span>🏎️</span><strong>DRIVE MAD</strong></div>
+        <h2>Drive Mad</h2>
+        <span class="card-link">Play now →</span>
+      </button>
+
+      <button class="game-card" type="button" data-game="burger-run">
+        <div class="game-art burger-art"><span>🍔</span><strong>BURGER RUN</strong></div>
+        <h2>60 Second Burger Run</h2>
+        <span class="card-link">Play now →</span>
+      </button>
+
+      <button class="game-card" type="button" data-game="retro-bowl">
+        <div class="game-art retro-art"><span>🏈</span><strong>RETRO BOWL</strong></div>
+        <h2>Retro Bowl</h2>
+        <span class="card-link">Play now →</span>
+      </button>
+    </div>
+  </main>
+
+  <div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="gameTitle">Game</h2>
+        <div class="modal-actions">
+          <a id="openGameTab" href="#" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
+          <button class="close-button" id="closeGame" type="button" aria-label="Close game">✕</button>
+        </div>
+      </div>
+      <iframe id="gameFrame" title="Game" src="about:blank" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+      <p class="small-note">If a game does not load here, use “Open in new tab.”</p>
+    </div>
+  </div>
+
+  <footer>© 2026 <span>NGGames</span>. All rights reserved.</footer>
+</body>
+</html>
